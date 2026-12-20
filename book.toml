@@ -5,6 +5,6 @@ language = "de"
 
 [output.html]
 additional-css = ["src/css/spreadsheet.css"]
-additional-js = ["src/js/spreadsheet.js"]
+additional-js = ["src/js/keyboard-guard.js", "src/js/spreadsheet.js"]
 
 [preprocessor.quiz]
