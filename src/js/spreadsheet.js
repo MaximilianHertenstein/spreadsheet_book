@@ -13,7 +13,7 @@
   try {
     await Promise.all([
       load("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"),
-      load("https://cdn.jsdelivr.net/npm/handsontable@19.0.0/dist/handsontable.min.js"),
+      load("https://cdn.jsdelivr.net/npm/handsontable@18.1.0/dist/handsontable.min.js"),
       load("https://cdn.jsdelivr.net/npm/hyperformula@4.0.0/dist/hyperformula.full.min.js")
         .then(() => load("https://cdn.jsdelivr.net/npm/hyperformula@4.0.0/dist/languages/deDE.js")),
     ]);

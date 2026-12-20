@@ -1,4 +1,4 @@
-@import url("https://cdn.jsdelivr.net/npm/handsontable@19.0.0/styles/ht-theme-main.min.css");
+@import url("https://cdn.jsdelivr.net/npm/handsontable@18.1.0/styles/ht-theme-main.min.css");
 
 .ods-table {
     width: 100%;
@@ -9,12 +9,17 @@
     padding: 1rem 1.2rem;
     margin-bottom: 0.8rem;
     border: 1px solid var(--searchresults-border-color);
-    background: var(--quote-bg);
-    color: var(--fg);
-    font-family: monospace;
+    background: #f7f8fa;
+    color: #000;
+    font-family: var(--mono-font);
     font-size: 1.4rem;
     min-height: 2.6rem;
     word-break: break-all;
+}
+
+.ods-formula-bar:not(.is-placeholder),
+main pre > code.language-text {
+    font-weight: 600;
 }
 
 .ods-formula-bar.is-placeholder {
