@@ -8,3 +8,4 @@ additional-css = ["src/css/spreadsheet.css"]
 additional-js = ["src/js/keyboard-guard.js", "src/js/spreadsheet.js"]
 
 [preprocessor.quiz]
+optional = true

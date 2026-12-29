@@ -39,6 +39,7 @@
 
   const toVal = s => {
     const t = s.trim();
+    if (/^(wahr|falsch)$/i.test(t)) return t.toLowerCase() === "wahr";
     const m = t.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/);
     if (m) {
       const year = m[3].length === 2 ? +m[3] + 2000 : +m[3];
@@ -67,7 +68,9 @@
       const data = Array.from({ length: R.e.r - R.s.r + 1 }, (_, i) =>
         Array.from({ length: R.e.c - R.s.c + 1 }, (_, j) => {
           const c = ws[XLSX.utils.encode_cell({ r: R.s.r + i, c: R.s.c + j })];
-          return c?.f ? norm(c.f) : c?.v ?? null;
+          if (c?.f) return norm(c.f);
+          // SheetJS liefert Mitternacht in UTC, HyperFormula rechnet mit der Ortszeit.
+          return c?.v instanceof Date ? new Date(c.v.getUTCFullYear(), c.v.getUTCMonth(), c.v.getUTCDate()) : c?.v ?? null;
         }));
 
       function showFormula() {
@@ -78,14 +81,22 @@
         fb.textContent = fmt(this.getSourceDataAtCell(r, c));
       }
 
+      const engine = HyperFormula.buildEmpty({ licenseKey: "internal-use-in-handsontable", language: "deDE", functionArgSeparator: ";", decimalSeparator: "," });
+      // Formeln liefern ein Datum als Zahl.
+      const show = (row, col, v) => {
+        if (typeof v != "number" || engine.getCellValueDetailedType({ sheet: engine.getSheetId(name), row, col }) != "NUMBER_DATE") return fmt(v);
+        const { year, month, day } = engine.numberToDate(v);
+        return `${day}.${month}.${year}`;
+      };
+
       const hot = new Handsontable(box, {
         data, rowHeaders: true, colHeaders: true, stretchH: "all", height: "auto",
         outsideClickDeselects: false,
         theme: "ht-theme-main",
         licenseKey: "non-commercial-and-evaluation",
-        formulas: { engine: HyperFormula.buildEmpty({ licenseKey: "internal-use-in-handsontable", language: "deDE", functionArgSeparator: ";" }), sheetName: name },
+        formulas: { engine, sheetName: name },
         beforeChange: cs => cs?.forEach(c => { if (typeof c[3] == "string") c[3] = toVal(c[3]); }),
-        renderer(...a) { Handsontable.renderers.TextRenderer.apply(this, a); const f = fmt(a[5]); if (f !== a[5]) a[1].textContent = f; },
+        renderer(...a) { Handsontable.renderers.TextRenderer.apply(this, a); const f = show(a[2], a[3], a[5]); if (f !== a[5]) a[1].textContent = f; },
         afterSelectionEnd: showFormula,
         afterChange: showFormula,
       });
