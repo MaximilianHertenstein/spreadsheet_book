@@ -46,7 +46,9 @@
       const date = new Date(year, m[2] - 1, +m[1]);
       return date.getFullYear() === year && date.getMonth() === m[2] - 1 && date.getDate() === +m[1] ? date : s;
     }
-    const n = t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t;
+    // 1.000 ist tausend, 0.125 bleibt eine Kommazahl.
+    const isGerman = t.includes(",") || /^[+-]?[1-9]\d{0,2}(\.\d{3})+$/.test(t);
+    const n = isGerman ? t.replace(/\./g, "").replace(",", ".") : t;
     return n !== "" && !isNaN(n) ? +n : s;
   };
 

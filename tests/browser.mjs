@@ -29,6 +29,10 @@ await testBook(async ({ open, press, inPage, until }) => {
   await open('quiz_grundlagen.html');
   await loaded();
   for (const [formula, expected] of [
+    ['1.000', /^1000$/],
+    ['-1.234.567', /^-1234567$/],
+    ['1.000,5', /^1000,5$/],
+    ['0.125', /^0,125$/],
     ['=A2*1,5', /^3$/],
     ['=RUNDEN(2,345;1)', /^2,3$/],
     ['=WENN(A2>1;1,5;2)', /^1,5$/],
